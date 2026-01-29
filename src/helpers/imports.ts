@@ -3,7 +3,7 @@
 // Functions related to importing and exporting charts
 
 import type { ChartItem, StoredChart, StoredCharts, StoredPremigrationChart } from '../types'
-import { BackgroundTypes } from '../types'
+import { BackgroundTypes, TitlePositions } from '../types'
 import { forceRefresh } from './chart'
 import { appendChart, findByUuid, getActiveChart, getActiveChartUuid, getNewestChartUuid, migrateChart, setActiveChart, updateStoredChart } from './localStorage'
 
@@ -224,8 +224,13 @@ export async function importTopsters2(event: Event) {
               shadows: custom.shadowed,
               showNumbers: charts[`${prefix}numbered`] === 'true',
               showTitles: charts[`${prefix}titled`] === 'true',
+              titlePosition: TitlePositions.Right,
+              titleTextSize: 20,
+              titleTextColumns: 1,
+              titleLineSpacing: 8,
               gap: custom.padding * 5,
               font: custom.fontFamily,
+              fontWeight: '400',
               roundCorners: false,
             },
           }

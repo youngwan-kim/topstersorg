@@ -23,6 +23,11 @@ export enum SearchTypes {
   Custom = 'custom',
 }
 
+export enum TitlePositions {
+  Right = 'right',
+  Below = 'below',
+}
+
 export interface Chart {
   backgroundUrl: string
   backgroundColor: string
@@ -32,8 +37,13 @@ export interface Chart {
   size: ChartSize
   showNumbers: boolean
   showTitles: boolean
+  titlePosition: TitlePositions
+  titleTextSize: number
+  titleTextColumns: number
+  titleLineSpacing: number
   gap: number
   font?: string
+  fontWeight?: string
   textColor?: string
   shadows?: boolean
   roundCorners: boolean

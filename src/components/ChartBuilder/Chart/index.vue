@@ -3,7 +3,7 @@ import type { ComputedRef, CSSProperties } from 'vue'
 import type { Chart } from '../../../types'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useStore } from '../../../store'
-import { BackgroundTypes } from '../../../types'
+import { BackgroundTypes, TitlePositions } from '../../../types'
 import Row from './Row.vue'
 
 const store = useStore()
@@ -67,12 +67,18 @@ const chartTitleStyle: ComputedRef<CSSProperties> = computed(() => ({
 }))
 
 const chartStyle: ComputedRef<CSSProperties> = computed(() => ({
-  fontFamily: store.chart.font || 'monospace',
+  fontFamily: store.chart.font || 'Inter',
+  fontWeight: store.chart.fontWeight || '400',
   textShadow: store.chart.shadows ? '2px 2px 4px rgba(0,0,0,0.6)' : 'none',
   borderRadius: store.chart.roundCorners ? '10px' : '0',
   color: store.chart.textColor,
   ...getBackgroundStyle(store.chart),
 }))
+
+const itemsWithTitles = computed(() => {
+  const visibleItemCount = store.chart.size.x * store.chart.size.y
+  return store.items.slice(0, visibleItemCount).filter(item => item?.title)
+})
 
 onMounted(() => {
   window.onresize = onResize
@@ -96,6 +102,14 @@ onUnmounted(() => {
     </div>
     <div class="row-flex" :style="{ gap: `${store.chart.gap}px`, padding: `${store.chart.gap}px`, paddingTop: store.chart.title ? `${store.chart.gap / 2}px` : `${store.chart.gap}px` }">
       <Row v-for="rowNumber in store.chart.size.y" :key="rowNumber" :row="rowNumber" />
+    </div>
+    <div v-if="store.chart.showTitles && store.chart.titlePosition === TitlePositions.Below && itemsWithTitles.length > 0" class="titles-below" :style="{ padding: `0 ${store.chart.gap}px ${store.chart.gap}px` }">
+      <ol class="titles-below-list" :style="{ fontSize: `${store.chart.titleTextSize}px`, columnCount: store.chart.titleTextColumns, columnGap: '20px', '--line-spacing': `${store.chart.titleLineSpacing}px` }">
+        <li v-for="(item, idx) in itemsWithTitles" :key="idx">
+          {{ store.chart.showNumbers ? `${item.number}.` : '' }}
+          {{ item.title }}
+        </li>
+      </ol>
     </div>
   </div>
 </template>
@@ -121,5 +135,21 @@ onUnmounted(() => {
   margin: 0;
   padding: 0;
   width: 100%;
+}
+
+.titles-below {
+  width: 100%;
+}
+
+.titles-below-list {
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.titles-below-list li {
+  break-inside: avoid;
+  margin-bottom: var(--line-spacing, 8px);
 }
 </style>

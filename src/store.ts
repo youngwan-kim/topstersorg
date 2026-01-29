@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { BackgroundTypes, type Chart, type ChartItem } from './types'
+import { BackgroundTypes, TitlePositions, type Chart, type ChartItem } from './types'
 
 export interface State {
   chart: Chart
@@ -19,8 +19,13 @@ export const initialState = {
     backgroundType: BackgroundTypes.Color,
     showNumbers: false,
     showTitles: true,
+    titlePosition: TitlePositions.Right,
+    titleTextSize: 20,
+    titleTextColumns: 1,
+    titleLineSpacing: 8,
     gap: 20,
-    font: 'monospace',
+    font: 'Inter',
+    fontWeight: '400',
     textColor: '#ffffff',
     shadows: true,
     roundCorners: false,
@@ -106,11 +111,26 @@ export const useStore = defineStore('store', {
     changeFont(newFont: string) {
       this.chart = { ...this.chart, font: newFont }
     },
+    changeFontWeight(newWeight: string) {
+      this.chart = { ...this.chart, fontWeight: newWeight }
+    },
     changeTextColor(newColor: string) {
       this.chart = { ...this.chart, textColor: newColor }
     },
     toggleTitles(newValue: boolean) {
       this.chart = { ...this.chart, showTitles: newValue }
+    },
+    changeTitlePosition(newPosition: TitlePositions) {
+      this.chart = { ...this.chart, titlePosition: newPosition }
+    },
+    changeTitleTextSize(newSize: number) {
+      this.chart = { ...this.chart, titleTextSize: newSize }
+    },
+    changeTitleTextColumns(newColumns: number) {
+      this.chart = { ...this.chart, titleTextColumns: newColumns }
+    },
+    changeTitleLineSpacing(newSpacing: number) {
+      this.chart = { ...this.chart, titleLineSpacing: newSpacing }
     },
     toggleNumbers(newValue: boolean) {
       this.chart = { ...this.chart, showNumbers: newValue }

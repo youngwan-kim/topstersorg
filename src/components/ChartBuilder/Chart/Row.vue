@@ -2,6 +2,7 @@
 import type { ComputedRef, CSSProperties } from 'vue'
 import { computed } from 'vue'
 import { useStore } from '../../../store'
+import { TitlePositions } from '../../../types'
 import Item from './Item.vue'
 
 const props = defineProps(['row'])
@@ -16,6 +17,7 @@ const rowItems = computed(() => {
 
 const titleListStyle: ComputedRef<CSSProperties> = computed(() => ({
   lineHeight: store.chart.size.x > 10 ? '1' : '1.2',
+  '--line-spacing': `${store.chart.titleLineSpacing}px`,
 }))
 </script>
 
@@ -26,7 +28,7 @@ const titleListStyle: ComputedRef<CSSProperties> = computed(() => ({
     >
       <Item :item="item.data" :index="item.originalIndex" :title="item.title" />
     </template>
-    <ol v-if="store.chart.showTitles && rowItems.some(i => i.title)" class="title-list" :style="titleListStyle">
+    <ol v-if="store.chart.showTitles && store.chart.titlePosition === TitlePositions.Right && rowItems.some(i => i.title)" class="title-list" :style="titleListStyle">
       <li v-for="(item, idx) in rowItems" :key="idx">
         <span v-if="item.number">
           {{ store.chart.showNumbers ? `${item.number}.` : '' }}
@@ -54,5 +56,9 @@ const titleListStyle: ComputedRef<CSSProperties> = computed(() => ({
   line-height: 1;
   list-style: none;
   -webkit-text-size-adjust:100%;
+}
+
+.title-list li {
+  margin-bottom: var(--line-spacing, 0px);
 }
 </style>

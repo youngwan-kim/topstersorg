@@ -19,6 +19,32 @@ function updateValue(event: Event) {
   const val = (event.target as HTMLInputElement).value
   return emit('handleChange', val)
 }
+
+function formatOptionLabel(opt: string): string {
+  // Font weight labels
+  const fontWeightLabels: { [key: string]: string } = {
+    '100': '100 - Thin',
+    '200': '200 - Extra Light',
+    '300': '300 - Light',
+    '400': '400 - Regular',
+    '500': '500 - Medium',
+    '600': '600 - Semi Bold',
+    '700': '700 - Bold',
+    '800': '800 - Extra Bold',
+    '900': '900 - Black',
+  }
+
+  if (fontWeightLabels[opt]) {
+    return fontWeightLabels[opt]
+  }
+
+  // If the first letter is already uppercase, return as-is
+  if (opt[0] === opt[0].toUpperCase()) {
+    return opt
+  }
+  // Otherwise capitalize the first letter
+  return `${opt[0].toLocaleUpperCase()}${opt.slice(1)}`
+}
 </script>
 
 <template>
@@ -33,7 +59,7 @@ function updateValue(event: Event) {
       @change="updateValue"
     >
       <option v-for="opt in props.options" :key="opt" :value="opt">
-        {{ `${opt[0].toLocaleUpperCase()}${opt.slice(1)}` }}
+        {{ formatOptionLabel(opt) }}
       </option>
     </select>
   </div>
@@ -50,7 +76,7 @@ select {
   display: inline;
   width: 60px;
   border: none;
-  min-width: 80px;
+  min-width: 120px;
 }
 
 select:hover {
